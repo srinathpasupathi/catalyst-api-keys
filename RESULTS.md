@@ -23,14 +23,14 @@ API_KEY=cak_... npm run burst -- "$URL" 40
 Data Store, limit 5, a new key each time. `429 (not from the limiter)` is Catalyst's own answer, given before the function runs.
 
 ```text
-{ '200': 5, '429': 9, '429 (not from the limiter)': 26 }     stored hits 11
-{ '200': 5, '429': 11, '429 (not from the limiter)': 24 }    stored hits 16
-{ '200': 5, '429': 9, '429 (not from the limiter)': 26 }     stored hits 13
-{ '200': 5, '429': 16, '429 (not from the limiter)': 19 }    stored hits 16
-{ '200': 5, '429': 11, '429 (not from the limiter)': 24 }    stored hits 15
+{ '200': 5, '429': 9, '429 (not from the limiter)': 26 }
+{ '200': 5, '429': 11, '429 (not from the limiter)': 24 }
+{ '200': 5, '429': 9, '429 (not from the limiter)': 26 }
+{ '200': 5, '429': 16, '429 (not from the limiter)': 19 }
+{ '200': 5, '429': 11, '429 (not from the limiter)': 24 }
 ```
 
-Four more runs also let in 5. The stored count is higher than the limit because overlapping refused requests are counted too.
+Four more runs also let in 5.
 
 | Limiter | Limit | Sent | Let in |
 |---|---|---|---|

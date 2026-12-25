@@ -167,7 +167,7 @@ class FakeCatalyst {
       const t = this.#table(name, sets.map(([c]) => c));
       const rows = t.rows.filter(this.#where(q, t));
       if (!q.done()) throw new Error(`left over: ${q.next()}`);
-      // A conditional UPDATE is not a lock, so here overlapping updates all pass the same WHERE. Each write is still atomic.
+      // A conditional UPDATE is not a lock. The fake is strict about that, so code that relies on one fails here.
       await new Promise(setImmediate);
       for (const row of rows) for (const [c, f] of sets) row[c] = f(row);
       return wrap(name, rows, ['ROWID', ...t.columns]);

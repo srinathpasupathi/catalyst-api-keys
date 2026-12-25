@@ -40,7 +40,7 @@ test('datastore: 40 requests at once on a new window, exactly 5 get in', async (
 });
 
 test('datastore: 40 requests at once on a window that is in use, exactly the free places get in', async (t) => {
-  // All 40 updates pass "hits < 5" before the first one is written, as on the live service.
+  // A conditional UPDATE is not a lock: the returned count has to decide.
   const { create, use, catalyst } = await start(t);
   const { apiKey } = await create({ limit: 5 });
   await use(apiKey);

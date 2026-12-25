@@ -11,7 +11,7 @@ function windowOf(id, windowSeconds, nowMs) {
 // Count first, then decide on the number that comes back:
 //   SET hits = hits + 1 WHERE window_key = '...' AND hits < limit   -> allowed if the new hits <= limit
 // Each request gets its own number, so no two of them can both be the last one allowed.
-// A changed row alone proves nothing: under parallel load the WHERE lets more updates through than the limit.
+// A changed row alone decides nothing: a conditional UPDATE is not a lock.
 //
 // The SDK may send a write twice after a lost connection. Then one request takes two or three places,
 // or is refused although it got the last place. Both errors refuse too much. Neither lets too much in.

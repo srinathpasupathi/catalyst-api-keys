@@ -78,8 +78,7 @@ async function createStore(req) {
   }
 
   return {
-    // Returns the columns that should be unique and are not. Without the unique column, inserts do not
-    // exclude each other and "hits + 1" loses counts, so the limit would silently mean nothing.
+    // Returns the columns that should be unique and are not. Keep them unique: the counter and rotation depend on it.
     async missingUniqueColumns() {
       const hex = () => crypto.randomBytes(8).toString('hex');
       const windowRow = () => ({ window_key: `check.${hex()}`, hits: 1, window_end: 1 });
@@ -142,8 +141,8 @@ async function createStore(req) {
     },
 
     // Counts one request and returns the new count, or null if no row matched.
-    // The caller must compare the count with the limit. "hits < limit" only saves writes when the window is
-    // already full: do not count on it when updates overlap: they may pass it. The +1 is atomic, and each caller gets its own number.
+    // The caller must compare the count with the limit. "hits < limit" only saves writes once the window is full:
+    // a conditional UPDATE is not a lock. Keep window_key unique: the counter depends on it.
     async addHit(windowKey, limit) {
       const rows = await query(
         `UPDATE RateWindows SET hits = hits + 1 WHERE window_key = '${safe(windowKey, WINDOW)}' AND hits < ${safe(limit, INT)}`);

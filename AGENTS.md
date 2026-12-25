@@ -38,7 +38,7 @@ API keys and per-key rate limits in one Catalyst Advanced I/O function (Node.js,
 - Do not read the count first and write it afterwards. That is the bug the Cache limiter has.
 - The returned `hits` decides, not "did a row change". `hits < limit` in the WHERE only saves writes.
 - `window_key`, `key_id` and `rotated_from` must be unique. `missingUniqueColumns()` checks that before the first key. The insert with `rotated_from` decides who may rotate a key.
-- The fake lets overlapping updates pass the same WHERE, like the live service. Do not make it stricter.
+- The fake treats a conditional UPDATE as no lock at all, so the tests fail if code relies on one. Do not make it stricter.
 - Do not cache key lookups without saying in the README how long a revoked key then keeps working.
 - Do not log or store an API key. Only the SHA-256 hash is kept.
 - Do not put a value into ZCQL without `safe()`.

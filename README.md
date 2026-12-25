@@ -68,7 +68,7 @@ You need Node.js 22 or later, a Catalyst project, and the Catalyst CLI (`npm ins
    | `hits` | Int | IsMandatory |
    | `window_end` | BigInt | IsMandatory |
 
-   **Do not skip IsUnique.** Without it on `window_key`, the limit silently stops working: several requests create their own row, and `hits + 1` can lose counts. The function checks all three unique columns before it creates its first key, and refuses with a message that names the missing one. [IsUnique cannot be changed after the column exists](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/). Remove all permissions of the App User role on both tables: the function uses admin scope and nobody else needs them.
+   **Do not skip IsUnique.** Keep `window_key` unique: the counter depends on it. The function checks all three unique columns before it creates its first key, and refuses with a message that names the missing one. [IsUnique cannot be changed after the column exists](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/). Remove all permissions of the App User role on both tables: the function uses admin scope and nobody else needs them.
 
 4. Create an admin key. Put the **hash** into the config file and keep the key somewhere safe. Git ignores the config file.
 
@@ -214,7 +214,7 @@ API_KEY=cak_... npm run burst -- "$URL" 40
 - **Rotating does not reset the count.** Old and new key share one limit. Revoking the old key does not revoke the new one, so if a key leaked, look at `rotated_to` as well.
 - **An error during rotate can leave a key you never saw.** Rotate the old key again: the 409 names the new key. Rotate that one by its id and you get a fresh secret. Then revoke the old key, because it may still be active.
 - **Rows pile up.** A key that is used all day with a 60 second window leaves 1,440 rows a day. Call `/admin/cleanup` from a scheduler.
-- **`hits` in the table can be higher than the limit.** Refused requests that overlap are counted as well.
+- **`hits` in the table is not capped at the limit.** Use it to decide, not as a report.
 - **`X-RateLimit-Remaining` is a hint.** Other requests may already have used those places when your caller reads it.
 - **One admin key, no names.** The demo cannot tell you which person created a key.
 
