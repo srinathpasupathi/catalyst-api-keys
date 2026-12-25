@@ -30,7 +30,7 @@ API keys and per-key rate limits in one Catalyst Advanced I/O function (Node.js,
 - `deleteRows` fails with `INVALID_ID` when none of the rows exist any more.
 - The SDK repeats writes after a socket error. After `DUPLICATE_VALUE`, check whether the row is already ours.
 - ZCQL returns rows as `{ TableName: {...} }`, numbers as strings, and at most 300 rows by default.
-- Cache values are strings, expiry is in whole hours, keys have at most 50 characters. The SDK has no increment.
+- Cache values are strings, expiry is in whole hours, keys have at most 50 characters by default. The SDK has no increment.
 - In `catalyst.json` the key for the functions folder is `source`.
 
 ## Do not change
