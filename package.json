@@ -1,0 +1,14 @@
+{
+  "name": "catalyst-api-keys",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm ci --prefix functions/api_keys_demo",
+    "test": "node --test test/*.test.js",
+    "compare": "node scripts/compare-limiters.js",
+    "burst": "node scripts/burst.js",
+    "new-admin-key": "node scripts/new-admin-key.js"
+  }
+}

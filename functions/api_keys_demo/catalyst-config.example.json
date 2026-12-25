@@ -1,0 +1,12 @@
+{
+  "deployment": {
+    "name": "api_keys_demo",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "ADMIN_KEY_HASH": "replace-with-sha256-of-the-admin-key",
+      "LIMITER": "datastore"
+    }
+  },
+  "execution": { "main": "index.js" }
+}

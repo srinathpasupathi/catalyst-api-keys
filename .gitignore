@@ -1,0 +1,8 @@
+node_modules/
+.catalystrc
+.build/
+*.log
+.env
+REPO.json
+# Holds your admin key hash
+functions/api_keys_demo/catalyst-config.json

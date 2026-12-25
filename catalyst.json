@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "targets": ["api_keys_demo"],
+    "ignore": [],
+    "source": "functions"
+  }
+}
