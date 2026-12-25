@@ -29,7 +29,7 @@ API keys and per-key rate limits in one Catalyst Advanced I/O function (Node.js,
 - The first number in `LIMIT a, b` is a position that starts at 1, so the second page of 100 is `LIMIT 101, 100`. ROWID order is not the order of creation.
 - `deleteRows` fails with `INVALID_ID` when none of the rows exist any more.
 - The SDK repeats writes after a socket error. After `DUPLICATE_VALUE`, check whether the row is already ours.
-- ZCQL returns rows as `{ TableName: {...} }`, numbers as strings, and at most 300 rows.
+- ZCQL returns rows as `{ TableName: {...} }`, numbers as strings, and at most 300 rows by default.
 - Cache values are strings, expiry is in whole hours, keys have at most 50 characters. The SDK has no increment.
 - In `catalyst.json` the key for the functions folder is `source`.
 
@@ -44,3 +44,7 @@ API keys and per-key rate limits in one Catalyst Advanced I/O function (Node.js,
 - Do not put a value into ZCQL without `safe()`.
 - Do not let requests through when the limiter fails.
 - Do not commit `catalyst-config.json`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
